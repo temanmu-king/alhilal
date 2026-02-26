@@ -1,0 +1,144 @@
+import { BrowserRouter, Navigate, NavLink, Route, Routes } from "react-router-dom";
+
+const kajianParagraphs = [
+  "Islam adalah agama yang menjunjung tinggi nilai kemanusiaan dan kasih sayang. Berbuat baik kepada sesama manusia bukanlah sebuah pilihan, melainkan kewajiban bagi setiap individu yang mengaku beriman.",
+  "Dalam kehidupan sehari-hari, kita sering melupakan bahwa senyuman tulus atau bantuan kecil kepada tetangga adalah bagian dari ibadah. Kebaikan yang kita tanam hari ini akan menjadi tabungan amal yang kekal.",
+  "Mengapa kita harus peduli? Karena setiap manusia adalah ciptaan Allah yang memiliki hak untuk dihormati dan dibantu. Ketika seseorang terjatuh, tangan kitalah yang seharusnya pertama kali terulur.",
+  "Kajian kali ini mengajak jamaah untuk peka terhadap lingkungan sekitar. Jangan biarkan ada tetangga kelaparan sementara kita tidur dalam kekenyangan.",
+  "Mari jadikan Majelis Taklim Al-Hilal sebagai pusat penyebaran energi positif. Mulailah dari hal kecil seperti berkata baik atau menyingkirkan duri di jalan.",
+];
+
+const opiniParagraphs = [
+  "Fenomena krisis akhlak di era modern ini memprihatinkan. Kita sering menjumpai individu yang kehilangan adab, baik dalam bertutur kata maupun berperilaku di ruang publik.",
+  "Membalas keburukan dengan keburukan hanya menciptakan lingkaran yang tidak berujung. Jika seseorang tidak berakhlak saat berbicara, jangan turun ke level yang sama.",
+  "Kita perlu mendoakan hidayah bagi mereka. Alih-alih membenci orangnya, bencilah sifatnya. Dengan mendoakan kebaikan, kita menjaga hati agar tetap bersih.",
+  "Jadikan diri kita sebagai cermin yang kontras. Tunjukkan keanggunan akhlak Islam di hadapan mereka yang kasar; ini adalah dakwah bil hal yang efektif.",
+  "Penting untuk membentengi keluarga dengan pendidikan karakter sejak dini agar intelektualitas selalu dibarengi integritas moral.",
+];
+
+const aboutParagraphs = [
+  "Majelis Taklim Al-Hilal adalah wadah perjuangan dakwah yang didirikan oleh Ustadz Karim Benzema, S.Teh., di Desa Paris pada tahun 2025. Berawal dari keinginan luhur meningkatkan pemahaman agama masyarakat.",
+  "Keunikan Al-Hilal terletak pada integrasi spiritualitas dan kesehatan fisik. Selain kajian rutin, majelis juga aktif di bidang olahraga, khususnya sepak bola.",
+  "Visi utama kami adalah keseimbangan antara asupan jasmani dan rohani. Dengan tubuh sehat melalui olahraga, ibadah menjadi lebih khusyuk dan bertenaga.",
+];
+
+type PageContentProps = {
+  title: string;
+  image: string;
+  imageAlt: string;
+  paragraphs: string[];
+  authorLine?: string;
+};
+
+function PageContent({ title, image, imageAlt, paragraphs, authorLine }: PageContentProps) {
+  return (
+    <article className="section-card fade-up">
+      <h2 className="section-title">{title}</h2>
+      <div className="image-shell">
+        <img src={image} alt={imageAlt} className="h-full w-full object-cover" />
+      </div>
+      {authorLine ? <p className="mb-5 text-sm font-semibold text-[var(--ink)]/80">{authorLine}</p> : null}
+      {paragraphs.map((paragraph) => (
+        <p key={paragraph} className="story-paragraph">
+          {paragraph}
+        </p>
+      ))}
+    </article>
+  );
+}
+
+function Layout() {
+  return (
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg-main)] font-body text-[var(--text-main)]">
+      <div className="hero-glow pointer-events-none absolute -left-28 top-8 h-72 w-72 rounded-full" />
+      <div className="hero-glow pointer-events-none absolute -right-28 top-40 h-80 w-80 rounded-full" />
+
+      <header className="relative border-b-4 border-[var(--gold)] bg-[var(--ink)] px-6 py-14 text-center text-[var(--gold)] md:py-18">
+        <p className="fade-up text-xs tracking-[0.32em] text-white/70 uppercase">Majelis Ilmu & Ukhuwah</p>
+        <h1 className="fade-up mt-3 font-display text-4xl leading-tight tracking-[0.08em] uppercase md:text-7xl">
+          Majelis Taklim Al-Hilal
+        </h1>
+        <p className="fade-up mt-4 text-sm text-white italic md:text-lg">oleh: Ustadz Karim Benzema, S.Teh.</p>
+      </header>
+
+      <nav className="sticky top-0 z-20 border-b border-[var(--gold)]/40 bg-[var(--ink)]/95 px-4 py-4 backdrop-blur">
+        <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase md:text-sm">
+          {[
+            ["/kajian", "Kajian"],
+            ["/opini", "Opini"],
+            ["/about", "About Us"],
+          ].map(([path, label]) => (
+            <li key={path}>
+              <NavLink
+                to={path}
+                className={({ isActive }) =>
+                  `rounded-full border px-4 py-2 transition ${
+                    isActive
+                      ? "border-[var(--gold)] bg-[var(--gold)] text-black"
+                      : "border-[var(--gold)]/50 text-[var(--gold)] hover:bg-[var(--gold)] hover:text-black"
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <main className="relative mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-16">
+        <Routes>
+          <Route path="/" element={<Navigate to="/kajian" replace />} />
+          <Route
+            path="/kajian"
+            element={
+              <PageContent
+                title="Kajian: Menebar Kebaikan kepada Sesama"
+                image="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1350&q=80"
+                imageAlt="Kebaikan sesama"
+                paragraphs={kajianParagraphs}
+              />
+            }
+          />
+          <Route
+            path="/opini"
+            element={
+              <PageContent
+                title="Opini: Menyikapi Manusia yang Tidak Berakhlak"
+                image="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1351&q=80"
+                imageAlt="Refleksi diri"
+                authorLine="Oleh: Ustadz Karim Benzema, S.Teh."
+                paragraphs={opiniParagraphs}
+              />
+            }
+          />
+          <Route
+            path="/about"
+            element={
+              <PageContent
+                title="About Us: Profil Al-Hilal"
+                image="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1356&q=80"
+                imageAlt="Semangat olahraga dan religi"
+                paragraphs={aboutParagraphs}
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/kajian" replace />} />
+        </Routes>
+      </main>
+
+      <footer className="border-t-4 border-[var(--gold)] bg-[var(--ink)] px-6 py-10 text-center text-[var(--gold)]">
+        <p className="text-sm md:text-base">© 2025 Majelis Taklim Al-Hilal - Desa Paris. All Rights Reserved.</p>
+        <p className="mt-2 text-xs tracking-[0.2em] uppercase md:text-sm">Semangat Olahraga, Taat Beribadah.</p>
+      </footer>
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <Layout />
+    </BrowserRouter>
+  );
+}
